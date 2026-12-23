@@ -1,0 +1,45 @@
+name: IPA derle
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Derle ve paketle
+        run: |
+          brew install xcodegen
+          PROJE=$(find . -name project.yml | head -1)
+          if [ -z "$PROJE" ]; then
+            echo "error: project.yml bulunamadi"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          cd "$(dirname "$PROJE")"
+          xcodegen generate
+          xcodebuild \
+            -project Tarayici3D.xcodeproj \
+            -scheme Tarayici3D \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Tarayici3D.app Payload/
+          zip -qry "$GITHUB_WORKSPACE/Tarayici3D.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tarayici3D-ipa
+          path: Tarayici3D.ipa
+          if-no-files-found: error
