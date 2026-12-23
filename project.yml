@@ -1,0 +1,28 @@
+name: Tarayici3D
+options:
+  bundleIdPrefix: com.ebo
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Tarayici3D:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: 3D Tarayıcı
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: Nesneleri 3D taramak için kamera gerekiyor.
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ebo.tarayici3d
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"

@@ -1,0 +1,30 @@
+workflows:
+  ipa:
+    name: IPA derle
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: XcodeGen kur
+        script: brew install xcodegen
+      - name: Xcode projesini olustur
+        script: xcodegen generate
+      - name: Derle (imzasiz)
+        script: |
+          xcodebuild \
+            -project Tarayici3D.xcodeproj \
+            -scheme Tarayici3D \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: IPA paketle
+        script: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Tarayici3D.app Payload/
+          zip -qry Tarayici3D.ipa Payload
+    artifacts:
+      - Tarayici3D.ipa
