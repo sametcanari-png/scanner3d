@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import RealityKit
+import SwiftUI
 import UIKit
 
 /// Taramanın bütün akışını yönetir: çekim -> model oluşturma -> STL.
